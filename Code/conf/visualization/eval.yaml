@@ -1,0 +1,8 @@
+activate: True
+format: "pointcloud"
+num_samples_per_epoch: -1
+deterministic: True
+saved_keys:
+  pos: [['x', 'float'], ['y', 'float'], ['z', 'float']]
+  y: [['l', 'float']]
+  pred: [['p', 'float']]

@@ -1,0 +1,8 @@
+models:
+  Backbone-PAPER:
+    geometry_branch:
+      enabled: True
+      stages: [-1, -2, -3]
+      k: 16
+      hidden_dim: 16
+      zero_init: True

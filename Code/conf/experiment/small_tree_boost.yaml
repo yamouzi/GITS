@@ -1,0 +1,8 @@
+defaults:
+  - abs_loss
+
+models:
+  Backbone-PAPER:
+    small_inst_sem_weight: 0.5
+    offset_instance_rarity_boost: 0.5
+    offset_scale_weight_mode: 'none'

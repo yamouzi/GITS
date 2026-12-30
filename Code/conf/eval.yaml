@@ -1,0 +1,168 @@
+defaults:
+  - visualization: eval
+  - data: instance_seg/tree_instance_loader
+  - models: instance_seg/backbone
+  - _self_
+
+pretty_print: False
+job_name: eval_AerialTrees
+model_name: Backbone-PAPER
+selection_stage: ""
+eval_frequency: 1
+
+models:
+  disable_scorer: True
+
+  cluster_type: 9
+  cluster_radius_search: 0.25
+  leaf_assign_lambda: 0.5
+  min_cluster_size: 30
+  small_cluster_min_size: 30
+  block_merge_th: 0.30
+  final_merge_threshold: 0.50
+
+  cluster7_z_scale: 3.0
+  cluster7_enable_filtering: True
+  cluster7_initial_radius: 0.2
+  cluster7_max_radius: 1.0
+  cluster7_min_assignment_ratio: 0.02
+  cluster7_decrease_radius_after: 10
+  cluster7_max_iterations: 100
+
+  cluster7_pca_min_variance: 0.0
+  cluster7_max_inclination: 90
+  cluster7_min_height: 0.3
+  cluster7_enable_dbscan_split: False
+  cluster7_dbscan_eps: 0.6
+  cluster7_dbscan_min_samples: 20
+  cluster7_min_split_size: 300
+  cluster7_merge_xy_threshold: 3.5
+  cluster7_merge_center_threshold: 1.2
+
+  debug_clustering: True
+  save_cluster_data: False
+  debug_dump_scene_data: False
+  disable_slice_visualization: True
+  visualize_all_clusters: True
+  visualize_cluster_ids: []
+
+  cluster9_enable_base_skeleton: false
+  cluster9_skeleton_dz: 0.6
+  cluster9_skeleton_radius: 0.3
+  cluster9_skeleton_dbscan_eps: 0.25
+  cluster9_skeleton_dbscan_min_samples: 3
+  cluster9_skeleton_max_empty_layers: 3
+  cluster9_skeleton_start_tolerance: 10
+  cluster9_skeleton_fullres_up: 4.0
+  skeleton_merge_trunk: True
+  skeleton_merge_eps: 0.5
+  skeleton_merge_start_alt: 2.0
+
+  cluster7_enable_slice_split: True
+  cluster7_slice_min_size: 200
+  cluster7_slice_step: 0.4
+  cluster7_slice_min_peak_dist: 0.4
+  cluster7_slice_valley_ratio: 0.3
+  cluster7_slice_min_confirm: 2
+  cluster7_peak_min_samples: 5
+  cluster7_global_peak_min_samples: 1
+  cluster7_peak_detection_method: kde
+  cluster7_peak_dbscan_eps: 0.4
+  cluster7_peak_dbscan_min_samples: 5
+  cluster7_peak_knn_k: 20
+  kde_bandwidth: 0.3
+  kde_min_points: 30
+
+  cluster9_small_slice_step: 0.5
+  cluster9_small_slice_xy_eps: 0.4
+  cluster9_small_min_slice_pts: 4
+  cluster9_small_center_eps: 0.5
+  cluster9_small_center_min_samples: 5
+  cluster9_small_min_center_dist: 0.5
+  cluster9_small_min_peak_slices: 2
+  cluster9_small_min_peak_centers: 4
+
+  cluster7_skip_leaf_assignment: True
+  cluster9_skip_leaf_assignment: False
+  cluster9_disable_anomaly_reassign: True
+
+  cluster7_enable_embed_split: True
+  cluster7_embed_eps: 0.25
+  cluster7_embed_min_samples: 5
+  cluster7_embed_debug_mode: True
+
+  cluster7_offset_split_eps: 0.35
+  cluster7_offset_min_samples: 3
+
+  embed_gate_enabled: True
+  embed_gate_block: False
+  embed_gate_threshold: 0.03
+
+  enable_energy_split: False
+  energy_offset_threshold: 0.5
+  energy_embed_threshold: 0.35
+  energy_min_split_size: 15
+
+  cluster7_enable_seed_split: False
+  seed_mask_head:
+    enabled: False
+    inference_seed_spacing: 0.5
+    mask_threshold: 0.5
+    nms_iou_threshold: 0.3
+    min_cluster_size: 30
+    max_inference_targets: 50000
+
+inference_mode: True
+inference_input: ""
+inference_output: ""
+
+training:
+  num_workers: 0
+  batch_size: 1
+  cuda: 0
+  weight_name: "offset_norm_loss"
+  enable_cudnn: True
+  checkpoint_dir: ""
+  precompute_multi_scale: True
+  shuffle: False
+  optim:
+    base_lr: 0.001
+    optimizer:
+      class: Adam
+      params:
+        lr: ${training.optim.base_lr}
+        weight_decay: 0
+
+debugging:
+  profiling: False
+  early_break: False
+  num_batches: 50
+
+num_workers: 0
+batch_size: 1
+cuda: 0
+weight_name: "loss"
+enable_cudnn: True
+checkpoint_dir: ""
+precompute_multi_scale: True
+enable_dropout: False
+voting_runs: 1
+
+data:
+  dataroot: /path/to/data/RMIT
+  forest_regions: []
+  fold: ["/path/to/data/RMIT/treeinstanceloaderfused/raw/RMIT_RMIT_test_test.ply"]
+  fold_stem: placeholder
+  keep_instance: True
+  radius: 1000
+
+tracker_options:
+  full_res: True
+  make_submission: True
+  ply_output: "vote1regular.ply"
+  min_cluster_points: 30
+  distance_merge_threshold: 0
+
+hydra:
+  run:
+    dir: ${training.checkpoint_dir}/eval/${now:%Y-%m-%d_%H-%M-%S}

@@ -1,0 +1,7 @@
+defaults:
+  - /data@_group_: default
+  - /models@_group_: default
+
+_recursive_: false
+
+lr_scheduler: ${lr_scheduler}

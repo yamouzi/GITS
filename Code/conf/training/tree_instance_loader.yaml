@@ -1,0 +1,30 @@
+epochs: 300
+num_workers: 1
+batch_size: 4
+shuffle: True
+cuda: 0
+precompute_multi_scale: False
+optim:
+  base_lr: 0.001
+  grad_clip: -1
+  accumulated_gradient: 4
+  optimizer:
+    class: Adam
+    params:
+      lr: ${training.optim.base_lr}
+      weight_decay: 0
+  lr_scheduler: ${lr_scheduler}
+  bn_scheduler:
+    bn_policy: "step_decay"
+    params:
+      bn_momentum: 0.1
+      bn_decay: 0.5
+      decay_step: 20
+      bn_clip: 1e-2
+weight_name: "latest"
+enable_cudnn: True
+enable_mixed: True
+checkpoint_dir: ""
+
+tensorboard:
+  log: False

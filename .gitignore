@@ -1,0 +1,21 @@
+# datasets / checkpoints / logs
+data/
+outputs/
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# local / editor
+.claude/
+.DS_Store
+.vscode/
+.idea/

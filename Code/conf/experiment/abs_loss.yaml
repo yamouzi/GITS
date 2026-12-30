@@ -1,0 +1,15 @@
+data:
+  normalize_offset: False
+
+models:
+  Backbone-PAPER:
+    normalize_offset: False
+    offset_absolute_loss: True
+    offset_dir_min_norm: 1.5
+    offset_scale_weight_mode: 'inverse_scale'
+    offset_instance_balanced: True
+    loss_weights:
+      offset_norm_loss: 0.3
+      offset_dir_loss: 1.5
+      offset_len_loss: 1.0
+      offset_magnitude_loss: 0.0

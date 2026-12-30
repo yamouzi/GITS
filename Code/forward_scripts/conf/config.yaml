@@ -1,0 +1,14 @@
+num_workers: 2
+batch_size: 16
+cuda: 0
+weight_name: "miou"
+enable_cudnn: True
+checkpoint_dir: "/path/to/deeppointcloud-benchmarks/outputs/2020-02-24/15-02-47"
+model_name: TOTO
+enable_dropout: False
+output_path: "/path/to/deeppointcloud-benchmarks/forward_scripts/out"
+input_path: "/path/to/deeppointcloud-benchmarks/forward_scripts/test_data"
+
+defaults:
+    - dataset: ""
+      optional: True

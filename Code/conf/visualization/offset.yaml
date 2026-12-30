@@ -1,0 +1,11 @@
+activate: True
+format: "pointcloud"
+num_samples_per_epoch: 5
+deterministic: True
+
+saved_keys:
+  pos: [['x', 'float'], ['y', 'float'], ['z', 'float']]
+  y: [['label', 'float']]
+  pred: [['pred_label', 'float']]
+  vote_label: [['ox_gt', 'float'], ['oy_gt', 'float'], ['oz_gt', 'float']]
+  offset_logits: [['ox_pred', 'float'], ['oy_pred', 'float'], ['oz_pred', 'float']]

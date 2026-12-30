@@ -1,0 +1,23 @@
+defaults:
+  - _self_
+  - task: instance_seg
+
+  - visualization: default
+  - lr_scheduler: cosine
+  - training: tree_instance_loader_ddp
+  - debugging: default
+  - override /data: instance_seg/tree_instance_loader
+  - override models: instance_seg/backbone
+  - override hydra/output: custom
+
+job_name: ablation_AerialTrees
+model_name: Backbone-PAPER
+update_lr_scheduler_on: "on_epoch"
+selection_stage: ""
+pretty_print: False
+eval_frequency: 1
+
+tracker_options:
+  full_res: False
+  make_submission: False
+  track_boxes: False

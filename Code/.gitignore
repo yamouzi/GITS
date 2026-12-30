@@ -1,0 +1,38 @@
+# --- 模型权重 (绝对不要上传) ---
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.onnx
+*.h5
+*.safetensors
+
+# --- 训练产生的临时文件和日志 ---
+outputs/
+runs/
+tensorboard/
+checkpoints/
+saved_models/
+*.log
+
+# --- 数据集 (通常太大) ---
+data/
+
+images/
+*.jpg
+*.png
+*.npy
+*.hdf5
+
+# --- Python 缓存和虚拟环境 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+ENV/
+.venv
+*.egg-info/
+dist/
+build/
