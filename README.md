@@ -13,8 +13,6 @@ Individual tree instance segmentation from aerial LiDAR point clouds
 └── Code/
     ├── train.py / train_ddp.py
     ├── eval.py / inference.py
-    ├── preprocess_tree_data.py / split_dataset.py
-    ├── test_geometry_branch.py
     ├── conf/
     ├── torch_points3d/
     └── ...
